@@ -2,20 +2,27 @@
 "use client";
 import institutions from "../../../data/nstitutions";
 import { useParams } from "next/navigation";
+import teachers from "../../../data/teachers";
 import Link from "next/link";
 import { useState } from "react";
 export default function InstitutionDetailsPage() {
 
+
     const { id } = useParams();
     const [selectedClass, setSelectedClass] = useState(null);
-
 
     const institution = institutions.find(
         (item) => item.id === Number(id)
     );
+
+    const institutionTeachers = teachers.filter(
+        (teacher) => teacher.institutionId === Number(id)
+    );
+
     if (!institution) {
         return <div className="p-10">প্রতিষ্ঠান পাওয়া যায়নি!</div>;
     }
+
 
     return (
         <main className="min-h-screen bg-slate-50 px-4 py-10">
@@ -125,14 +132,90 @@ export default function InstitutionDetailsPage() {
                         <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-purple-50 text-2xl">
                             👨‍🏫
                         </div>
-                        <p className="text-3xl font-bold text-slate-900">১৮</p>
+                        <p className="text-3xl font-bold text-slate-900">
+                            {institutionTeachers.length}
+                        </p>
                         <p className="mt-2 text-sm font-medium text-slate-500">
                             মোট শিক্ষক
                         </p>
                     </div>
 
                 </div>
+                {/* Teacher List Section */}
+                <section className="mt-12">
 
+                    <div className="mb-6">
+                        <h2 className="text-2xl font-bold text-slate-900">
+                            শিক্ষকবৃন্দ
+                        </h2>
+                        <p className="mt-2 text-sm font-medium text-blue-700">
+                            মোট {institutionTeachers.length} জন শিক্ষক
+                        </p>
+                        <p className="mt-2 text-sm text-slate-500">
+                            এই প্রতিষ্ঠানের শিক্ষক ও শিক্ষিকাদের পরিচিতি।
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+
+                        {institutionTeachers.map((teacher) => (
+                            <div
+                                key={teacher.id}
+                                className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
+                            >
+
+
+                                <div className="flex h-20 w-20 items-center justify-center overflow-hidden rounded-full bg-blue-50 text-4xl">
+
+                                    {teacher.image ? (
+                                        <img
+                                            src={teacher.image}
+                                            alt={teacher.name}
+                                            className="h-full w-full object-cover"
+                                        />
+                                    ) : (
+                                        "👨‍🏫"
+                                    )}
+
+                                </div>
+
+
+                                <h3 className="mt-5 text-lg font-bold text-slate-900">
+                                    {teacher.name}
+                                </h3>
+
+                                <p className="mt-2 text-sm font-semibold text-blue-700">
+                                    {teacher.designation}
+                                </p>
+
+                                <div className="mt-4 space-y-2 border-t border-slate-100 pt-4">
+
+                                    <p className="text-sm text-slate-600">
+                                        <span className="font-semibold">বিষয়:</span>{" "}
+                                        {teacher.subject}
+                                    </p>
+
+                                    <p className="text-sm text-slate-600">
+                                        <span className="font-semibold">যোগ্যতা:</span>{" "}
+                                        {teacher.qualification}
+                                    </p>
+
+                                </div>
+
+                            </div>
+                        ))}
+
+                    </div>
+
+                    {institutionTeachers.length === 0 && (
+                        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
+                            <p className="text-slate-500">
+                                এই প্রতিষ্ঠানের শিক্ষকদের তথ্য এখনো যোগ করা হয়নি।
+                            </p>
+                        </div>
+                    )}
+
+                </section>
 
 
                 {/* Class List Section */}
@@ -259,6 +342,8 @@ export default function InstitutionDetailsPage() {
 
                     </div>
                 )}
+
+
 
 
             </div>
