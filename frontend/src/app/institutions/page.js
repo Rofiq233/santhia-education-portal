@@ -2,36 +2,8 @@
 "use client";
 import { useState } from "react";
 import Link from "next/link";
-const institutions = [
-    {
-        id: 1,
-        name: "সাঁথিয়া সরকারি পাইলট উচ্চ বিদ্যালয়",
-        type: "মাধ্যমিক বিদ্যালয়",
-        location: "সাঁথিয়া পৌরসভা",
-        eiin: "১২৫০০১",
-        union: "সাঁথিয়া পৌরসভা",
-        ward: "ওয়ার্ড ১"
+import institutions from "../../data/nstitutions";
 
-    },
-    {
-        id: 2,
-        name: "সাঁথিয়া সরকারি কলেজ",
-        type: "কলেজ",
-        location: "সাঁথিয়া পৌরসভা",
-        eiin: "১২৫০০২",
-        union: "সাঁথিয়া পৌরসভা",
-        ward: "ওয়ার্ড ২"
-    },
-    {
-        id: 3,
-        name: "সাঁথিয়া দারুল উলুম মাদ্রাসা",
-        type: "মাদ্রাসা",
-        location: "সাঁথিয়া",
-        eiin: "১২৫০০৩",
-        union: "সাঁথিয়া পৌরসভা",
-        ward: "ওয়ার্ড ৩"
-    },
-];
 
 export default function InstitutionsPage() {
     const [searchTerm, setSearchTerm] = useState("");
