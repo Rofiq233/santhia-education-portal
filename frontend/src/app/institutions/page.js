@@ -1,0 +1,134 @@
+
+"use client";
+import { useState } from "react";
+const institutions = [
+    {
+        id: 1,
+        name: "সাঁথিয়া সরকারি পাইলট উচ্চ বিদ্যালয়",
+        type: "মাধ্যমিক বিদ্যালয়",
+        location: "সাঁথিয়া পৌরসভা",
+        eiin: "১২৫০০১",
+    },
+    {
+        id: 2,
+        name: "সাঁথিয়া সরকারি কলেজ",
+        type: "কলেজ",
+        location: "সাঁথিয়া পৌরসভা",
+        eiin: "১২৫০০২",
+    },
+    {
+        id: 3,
+        name: "সাঁথিয়া দারুল উলুম মাদ্রাসা",
+        type: "মাদ্রাসা",
+        location: "সাঁথিয়া",
+        eiin: "১২৫০০৩",
+    },
+];
+
+export default function InstitutionsPage() {
+    const [searchTerm, setSearchTerm] = useState("");
+    const [selectedType, setSelectedType] = useState("সকল প্রতিষ্ঠানের ধরন");
+    const filteredInstitutions = institutions.filter((institution) => {
+        const matchesSearch = institution.name
+            .toLowerCase()
+            .includes(searchTerm.toLowerCase());
+
+        const matchesType =
+            selectedType === "সকল প্রতিষ্ঠানের ধরন" ||
+            institution.type === selectedType;
+
+        return matchesSearch && matchesType;
+    });
+    return (
+        <main className="min-h-screen bg-slate-50 px-5 py-16">
+            <div className="mx-auto max-w-7xl">
+
+                {/* Page Heading */}
+                <div className="mb-10">
+                    <p className="mb-3 text-sm font-semibold text-blue-700">
+                        সাঁথিয়া শিক্ষা পোর্টাল
+                    </p>
+
+                    <h1 className="text-3xl font-bold text-slate-900 md:text-4xl">
+                        সকল শিক্ষা প্রতিষ্ঠান
+                    </h1>
+
+                    <p className="mt-3 text-slate-600">
+                        সাঁথিয়া উপজেলার সকল স্কুল, কলেজ, মাদ্রাসা ও
+                        কিন্ডারগার্টেন প্রতিষ্ঠানের তথ্য এক জায়গায়।
+                    </p>
+                </div>
+
+                {/* Search and Filter */}
+                <div className="mb-10 grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 md:grid-cols-3">
+                    <input
+                        type="text"
+                        value={searchTerm}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                        placeholder="প্রতিষ্ঠানের নাম লিখে খুঁজুন..."
+                        className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500"
+                    />
+
+                    <select
+                        value={selectedType}
+                        onChange={(e) => setSelectedType(e.target.value)}
+                        className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500"
+                    >
+                        <option>সকল প্রতিষ্ঠানের ধরন</option>
+                        <option>মাধ্যমিক বিদ্যালয়</option>
+                        <option>কলেজ</option>
+                        <option>মাদ্রাসা</option>
+                        <option>কিন্ডারগার্টেন</option>
+                    </select>
+                </div>
+
+                {/* Institution Count */}
+                <div className="mb-6">
+                    <p className="text-sm text-slate-600">
+                        প্রদর্শিত প্রতিষ্ঠান: {filteredInstitutions.length}টি
+                    </p>
+                </div>
+
+                {/* Institution Cards */}
+                <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+                    {filteredInstitutions.length > 0 ? (
+                        filteredInstitutions.map((institution) => (
+                            <div
+                                key={institution.id}
+                                className="rounded-2xl border border-slate-200 bg-white p-6 transition hover:-translate-y-1 hover:shadow-lg"
+                            >
+                                <span className="inline-block rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                                    {institution.type}
+                                </span>
+
+                                <h2 className="mt-5 text-lg font-bold text-slate-900">
+                                    {institution.name}
+                                </h2>
+
+                                <div className="mt-4 space-y-2 text-sm text-slate-600">
+                                    <p>অবস্থান: {institution.location}</p>
+                                    <p>EIIN: {institution.eiin}</p>
+                                </div>
+
+                                <button className="mt-6 w-full rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-800">
+                                    বিস্তারিত দেখুন
+                                </button>
+                            </div>
+                        ))
+                    ) : (
+                        <div className="col-span-full rounded-2xl border border-dashed border-slate-300 bg-white px-5 py-16 text-center">
+                            <h3 className="text-xl font-bold text-slate-800">
+                                কোনো প্রতিষ্ঠান পাওয়া যায়নি!
+                            </h3>
+
+                            <p className="mt-2 text-sm text-slate-500">
+                                অন্য নাম দিয়ে সার্চ করুন অথবা প্রতিষ্ঠানের ধরন পরিবর্তন করুন।
+                            </p>
+                        </div>
+                    )}
+                </div>
+
+            </div>
+        </main>
+    );
+}

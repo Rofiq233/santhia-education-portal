@@ -14,19 +14,19 @@ export default function Navbar() {
         {/* Navigation */}
         <nav className="hidden items-center gap-8 md:flex">
           <Link href="/" className="text-sm font-medium text-blue-700">
-            Home
+            হোম
           </Link>
 
           <Link href="/institutions" className="text-sm font-medium text-slate-600 hover:text-blue-700">
-            Institutions
+            প্রতিষ্ঠানসমূহ
           </Link>
 
           <Link href="/teachers" className="text-sm font-medium text-slate-600 hover:text-blue-700">
-            Teachers
+            শিক্ষকবৃন্দ
           </Link>
 
           <Link href="/results" className="text-sm font-medium text-slate-600 hover:text-blue-700">
-            Results
+            ফলাফল
           </Link>
         </nav>
 
