@@ -8,6 +8,9 @@ const institutions = [
         type: "মাধ্যমিক বিদ্যালয়",
         location: "সাঁথিয়া পৌরসভা",
         eiin: "১২৫০০১",
+        union: "সাঁথিয়া পৌরসভা",
+        ward: "ওয়ার্ড ১"
+
     },
     {
         id: 2,
@@ -15,6 +18,8 @@ const institutions = [
         type: "কলেজ",
         location: "সাঁথিয়া পৌরসভা",
         eiin: "১২৫০০২",
+        union: "সাঁথিয়া পৌরসভা",
+        ward: "ওয়ার্ড ২"
     },
     {
         id: 3,
@@ -22,12 +27,42 @@ const institutions = [
         type: "মাদ্রাসা",
         location: "সাঁথিয়া",
         eiin: "১২৫০০৩",
+        union: "সাঁথিয়া পৌরসভা",
+        ward: "ওয়ার্ড ৩"
     },
 ];
 
 export default function InstitutionsPage() {
     const [searchTerm, setSearchTerm] = useState("");
     const [selectedType, setSelectedType] = useState("সকল প্রতিষ্ঠানের ধরন");
+
+    const [selectedUnion, setSelectedUnion] = useState("সকল ইউনিয়ন");
+
+    const [selectedWard, setSelectedWard] = useState("সকল ওয়ার্ড");
+
+    const unions = [
+        "সাঁথিয়া পৌরসভা",
+        "নাগডেমড়া",
+        "ধুলাউড়ি",
+        "কাশিনাথপুর",
+        "করমজা",
+        "ক্ষেতুপাড়া",
+        "গৌরীগ্রাম",
+        "ধোপাদহ",
+        "ভুলবাড়িয়া",
+        "আর-আতাইকুলা",
+    ];
+    const wards = [
+        "ওয়ার্ড ১",
+        "ওয়ার্ড ২",
+        "ওয়ার্ড ৩",
+        "ওয়ার্ড ৪",
+        "ওয়ার্ড ৫",
+        "ওয়ার্ড ৬",
+        "ওয়ার্ড ৭",
+        "ওয়ার্ড ৮",
+        "ওয়ার্ড ৯",
+    ];
     const filteredInstitutions = institutions.filter((institution) => {
         const matchesSearch = institution.name
             .toLowerCase()
@@ -36,8 +71,19 @@ export default function InstitutionsPage() {
         const matchesType =
             selectedType === "সকল প্রতিষ্ঠানের ধরন" ||
             institution.type === selectedType;
+        const matchesUnion =
+            selectedUnion === "সকল ইউনিয়ন" ||
+            institution.union === selectedUnion;
 
-        return matchesSearch && matchesType;
+        const matchesWard =
+            selectedWard === "সকল ওয়ার্ড" ||
+            institution.ward === selectedWard;
+        return (
+            matchesSearch &&
+            matchesType &&
+            matchesUnion &&
+            matchesWard
+        );
     });
     return (
         <main className="min-h-screen bg-slate-50 px-5 py-16">
@@ -59,8 +105,11 @@ export default function InstitutionsPage() {
                     </p>
                 </div>
 
+
                 {/* Search and Filter */}
-                <div className="mb-10 grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 md:grid-cols-3">
+                <div className="mb-10 grid gap-4 rounded-2xl border border-slate-200 bg-white p-5 md:grid-cols-2 lg:grid-cols-4">
+
+                    {/* Search Input */}
                     <input
                         type="text"
                         value={searchTerm}
@@ -69,18 +118,54 @@ export default function InstitutionsPage() {
                         className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500"
                     />
 
+                    {/* Institution Type */}
                     <select
                         value={selectedType}
                         onChange={(e) => setSelectedType(e.target.value)}
-                        className="rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500"
+                        className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500"
                     >
-                        <option>সকল প্রতিষ্ঠানের ধরন</option>
-                        <option>মাধ্যমিক বিদ্যালয়</option>
-                        <option>কলেজ</option>
-                        <option>মাদ্রাসা</option>
-                        <option>কিন্ডারগার্টেন</option>
+                        <option value="সকল প্রতিষ্ঠানের ধরন">সকল প্রতিষ্ঠানের ধরন</option>
+                        <option value="মাধ্যমিক বিদ্যালয়">মাধ্যমিক বিদ্যালয়</option>
+                        <option value="কলেজ">কলেজ</option>
+                        <option value="মাদ্রাসা">মাদ্রাসা</option>
+                        <option value="কিন্ডারগার্টেন">কিন্ডারগার্টেন</option>
                     </select>
+
+                    {/* Union Dropdown */}
+                    <select
+                        value={selectedUnion}
+                        onChange={(e) => {
+                            setSelectedUnion(e.target.value);
+                            setSelectedWard("সকল ওয়ার্ড");
+                        }}
+                        className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500"
+                    >
+                        <option value="সকল ইউনিয়ন">সকল ইউনিয়ন</option>
+
+                        {unions.map((union) => (
+                            <option key={union} value={union}>
+                                {union}
+                            </option>
+                        ))}
+                    </select>
+
+                    {/* Ward Dropdown */}
+                    <select
+                        value={selectedWard}
+                        onChange={(e) => setSelectedWard(e.target.value)}
+                        className="w-full rounded-xl border border-slate-200 px-4 py-3 outline-none focus:border-blue-500"
+                    >
+                        <option value="সকল ওয়ার্ড">সকল ওয়ার্ড</option>
+
+                        {wards.map((ward) => (
+                            <option key={ward} value={ward}>
+                                {ward}
+                            </option>
+                        ))}
+                    </select>
+
                 </div>
+
 
                 {/* Institution Count */}
                 <div className="mb-6">
