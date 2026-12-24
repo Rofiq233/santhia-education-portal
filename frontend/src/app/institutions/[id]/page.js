@@ -10,6 +10,12 @@ export default function InstitutionDetailsPage() {
 
     const { id } = useParams();
     const [selectedClass, setSelectedClass] = useState(null);
+    const [currentPage, setCurrentPage] = useState(1);
+
+    const teachersPerPage = 2;
+    const [currentClassPage, setCurrentClassPage] = useState(1);
+
+    const classesPerPage = 4;
 
     const institution = institutions.find(
         (item) => item.id === Number(id)
@@ -18,6 +24,45 @@ export default function InstitutionDetailsPage() {
     const institutionTeachers = teachers.filter(
         (teacher) => teacher.institutionId === Number(id)
     );
+
+
+    const totalPages = Math.ceil(
+        institutionTeachers.length / teachersPerPage
+    );
+
+    const indexOfLastTeacher = currentPage * teachersPerPage;
+
+    const indexOfFirstTeacher = indexOfLastTeacher - teachersPerPage;
+
+    const currentTeachers = institutionTeachers.slice(
+        indexOfFirstTeacher,
+        indexOfLastTeacher
+    );
+
+
+
+    const classes = [
+        { id: 1, name: "প্রথম শ্রেণি", students: 50, boys: 26, girls: 24 },
+        { id: 2, name: "দ্বিতীয় শ্রেণি", students: 55, boys: 29, girls: 26 },
+        { id: 3, name: "তৃতীয় শ্রেণি", students: 60, boys: 32, girls: 28 },
+        { id: 4, name: "চতুর্থ শ্রেণি", students: 52, boys: 27, girls: 25 },
+        { id: 5, name: "পঞ্চম শ্রেণি", students: 48, boys: 26, girls: 22 },
+        { id: 6, name: "ষষ্ঠ শ্রেণি", students: 45, boys: 23, girls: 22 },
+        { id: 7, name: "সপ্তম শ্রেণি", students: 40, boys: 21, girls: 19 },
+        { id: 8, name: "অষ্টম শ্রেণি", students: 38, boys: 20, girls: 18 },
+    ];
+
+    const totalClassPages = Math.ceil(classes.length / classesPerPage);
+
+    const indexOfLastClass = currentClassPage * classesPerPage;
+
+    const indexOfFirstClass = indexOfLastClass - classesPerPage;
+
+    const currentClasses = classes.slice(
+        indexOfFirstClass,
+        indexOfLastClass
+    );
+
 
     if (!institution) {
         return <div className="p-10">প্রতিষ্ঠান পাওয়া যায়নি!</div>;
@@ -158,7 +203,7 @@ export default function InstitutionDetailsPage() {
 
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
-                        {institutionTeachers.map((teacher) => (
+                        {currentTeachers.map((teacher) => (
                             <div
                                 key={teacher.id}
                                 className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
@@ -207,6 +252,42 @@ export default function InstitutionDetailsPage() {
 
                     </div>
 
+                    {totalPages > 1 && (
+                        <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
+
+                            <button
+                                onClick={() => setCurrentPage((prev) => prev - 1)}
+                                disabled={currentPage === 1}
+                                className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                            >
+                                পূর্ববর্তী
+                            </button>
+
+                            {Array.from({ length: totalPages }, (_, index) => (
+                                <button
+                                    key={index + 1}
+                                    onClick={() => setCurrentPage(index + 1)}
+                                    className={`h-10 w-10 rounded-lg text-sm font-semibold transition ${currentPage === index + 1
+                                        ? "bg-blue-700 text-white"
+                                        : "border border-slate-200 bg-white text-slate-700 hover:bg-blue-50"
+                                        }`}
+                                >
+                                    {index + 1}
+                                </button>
+                            ))}
+
+                            <button
+                                onClick={() => setCurrentPage((prev) => prev + 1)}
+                                disabled={currentPage === totalPages}
+                                className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                            >
+                                পরবর্তী
+                            </button>
+
+                        </div>
+                    )}
+
+
                     {institutionTeachers.length === 0 && (
                         <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
                             <p className="text-slate-500">
@@ -233,13 +314,7 @@ export default function InstitutionDetailsPage() {
 
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
-                        {[
-                            { id: 1, name: "প্রথম শ্রেণি", students: 50, boys: 26, girls: 24 },
-                            { id: 2, name: "দ্বিতীয় শ্রেণি", students: 55, boys: 29, girls: 26 },
-                            { id: 3, name: "তৃতীয় শ্রেণি", students: 60, boys: 32, girls: 28 },
-                            { id: 4, name: "চতুর্থ শ্রেণি", students: 52, boys: 27, girls: 25 },
-                            { id: 5, name: "পঞ্চম শ্রেণি", students: 48, boys: 26, girls: 22 },
-                        ].map((classItem) => (
+                        {currentClasses.map((classItem) => (
 
                             <div
                                 key={classItem.id}
@@ -285,7 +360,47 @@ export default function InstitutionDetailsPage() {
                         ))}
 
                     </div>
+                    {totalClassPages > 1 && (
+                        <div className="mt-10 flex flex-wrap items-center justify-center gap-2">
+                            <button
+                                onClick={() => {
+                                    setCurrentClassPage((prev) => prev - 1);
+                                    setSelectedClass(null);
+                                }}
+                                disabled={currentClassPage === 1}
+                                className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                            >
+                                পূর্ববর্তী
+                            </button>
 
+                            {Array.from({ length: totalClassPages }, (_, index) => (
+                                <button
+                                    key={index + 1}
+                                    onClick={() => {
+                                        setCurrentClassPage(index + 1);
+                                        setSelectedClass(null);
+                                    }}
+                                    className={`h-10 w-10 rounded-lg text-sm font-semibold transition ${currentClassPage === index + 1
+                                            ? "bg-blue-700 text-white"
+                                            : "border border-slate-200 bg-white text-slate-700 hover:bg-blue-50"
+                                        }`}
+                                >
+                                    {index + 1}
+                                </button>
+                            ))}
+
+                            <button
+                                onClick={() => {
+                                    setCurrentClassPage((prev) => prev + 1);
+                                    setSelectedClass(null);
+                                }}
+                                disabled={currentClassPage === totalClassPages}
+                                className="rounded-lg border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-40"
+                            >
+                                পরবর্তী
+                            </button>
+                        </div>
+                    )}
                 </section>
 
                 {/* Selected Class Details */}
