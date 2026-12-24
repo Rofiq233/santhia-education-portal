@@ -1,6 +1,7 @@
 
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 const institutions = [
     {
         id: 1,
@@ -195,9 +196,12 @@ export default function InstitutionsPage() {
                                     <p>EIIN: {institution.eiin}</p>
                                 </div>
 
-                                <button className="mt-6 w-full rounded-xl bg-blue-700 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-800">
+                                <Link
+                                    href={`/institutions/${institution.id}`}
+                                    className="mt-6 block w-full rounded-xl bg-blue-700 px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-blue-800"
+                                >
                                     বিস্তারিত দেখুন
-                                </button>
+                                </Link>
                             </div>
                         ))
                     ) : (
