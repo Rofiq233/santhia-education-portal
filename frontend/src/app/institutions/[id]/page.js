@@ -41,16 +41,22 @@ export default function InstitutionDetailsPage() {
 
 
 
-    const classes = [
-        { id: 1, name: "প্রথম শ্রেণি", students: 50, boys: 26, girls: 24 },
-        { id: 2, name: "দ্বিতীয় শ্রেণি", students: 55, boys: 29, girls: 26 },
-        { id: 3, name: "তৃতীয় শ্রেণি", students: 60, boys: 32, girls: 28 },
-        { id: 4, name: "চতুর্থ শ্রেণি", students: 52, boys: 27, girls: 25 },
-        { id: 5, name: "পঞ্চম শ্রেণি", students: 48, boys: 26, girls: 22 },
-        { id: 6, name: "ষষ্ঠ শ্রেণি", students: 45, boys: 23, girls: 22 },
-        { id: 7, name: "সপ্তম শ্রেণি", students: 40, boys: 21, girls: 19 },
-        { id: 8, name: "অষ্টম শ্রেণি", students: 38, boys: 20, girls: 18 },
-    ];
+    const classes = institution.classes || [];
+
+    const totalStudents = classes.reduce(
+        (total, classItem) => total + classItem.students,
+        0
+    );
+
+    const totalBoys = classes.reduce(
+        (total, classItem) => total + classItem.boys,
+        0
+    );
+
+    const totalGirls = classes.reduce(
+        (total, classItem) => total + classItem.girls,
+        0
+    );
 
     const totalClassPages = Math.ceil(classes.length / classesPerPage);
 
@@ -133,7 +139,7 @@ export default function InstitutionDetailsPage() {
                         <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-blue-50 text-2xl">
                             👨‍🎓
                         </div>
-                        <p className="text-3xl font-bold text-slate-900">২৬৫</p>
+                        <p className="text-3xl font-bold text-slate-900">{totalStudents}</p>
                         <p className="mt-2 text-sm font-medium text-slate-500">
                             মোট শিক্ষার্থী
                         </p>
@@ -144,7 +150,7 @@ export default function InstitutionDetailsPage() {
                         <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-cyan-50 text-2xl">
                             👦
                         </div>
-                        <p className="text-3xl font-bold text-slate-900">১৪০</p>
+                        <p className="text-3xl font-bold text-slate-900">{totalBoys}</p>
                         <p className="mt-2 text-sm font-medium text-slate-500">
                             ছাত্র
                         </p>
@@ -155,7 +161,7 @@ export default function InstitutionDetailsPage() {
                         <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-pink-50 text-2xl">
                             👧
                         </div>
-                        <p className="text-3xl font-bold text-slate-900">১২৫</p>
+                        <p className="text-3xl font-bold text-slate-900">{totalGirls}</p>
                         <p className="mt-2 text-sm font-medium text-slate-500">
                             ছাত্রী
                         </p>
@@ -166,7 +172,7 @@ export default function InstitutionDetailsPage() {
                         <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-green-50 text-2xl">
                             📚
                         </div>
-                        <p className="text-3xl font-bold text-slate-900">৫</p>
+                        <p className="text-3xl font-bold text-slate-900">{classes.length}</p>
                         <p className="mt-2 text-sm font-medium text-slate-500">
                             মোট শ্রেণি
                         </p>
@@ -381,8 +387,8 @@ export default function InstitutionDetailsPage() {
                                         setSelectedClass(null);
                                     }}
                                     className={`h-10 w-10 rounded-lg text-sm font-semibold transition ${currentClassPage === index + 1
-                                            ? "bg-blue-700 text-white"
-                                            : "border border-slate-200 bg-white text-slate-700 hover:bg-blue-50"
+                                        ? "bg-blue-700 text-white"
+                                        : "border border-slate-200 bg-white text-slate-700 hover:bg-blue-50"
                                         }`}
                                 >
                                     {index + 1}
@@ -453,7 +459,41 @@ export default function InstitutionDetailsPage() {
                             </div>
 
                         </div>
+                        <div className="mt-6">
+                            <div className="mb-2 flex justify-between text-sm font-medium">
+                                <span className="text-blue-700">
+                                    ছাত্র {selectedClass.boys} জন (
+                                    {selectedClass.students > 0
+                                        ? ((selectedClass.boys / selectedClass.students) * 100).toFixed(1)
+                                        : 0}%)
+                                </span>
 
+                                <span className="text-pink-600">
+                                    ছাত্রী {selectedClass.girls} জন (
+                                    {selectedClass.students > 0
+                                        ? ((selectedClass.girls / selectedClass.students) * 100).toFixed(1)
+                                        : 0}%)
+                                </span>
+                            </div>
+
+                            <div className="flex h-3 overflow-hidden rounded-full bg-slate-100">
+                                <div
+                                    className="bg-blue-600 transition-all"
+                                    style={{
+                                        width: `${(selectedClass.boys / selectedClass.students) * 100
+                                            }%`,
+                                    }}
+                                />
+
+                                <div
+                                    className="bg-pink-500 transition-all"
+                                    style={{
+                                        width: `${(selectedClass.girls / selectedClass.students) * 100
+                                            }%`,
+                                    }}
+                                />
+                            </div>
+                        </div>
 
                     </div>
                 )}
